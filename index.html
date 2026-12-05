@@ -356,6 +356,7 @@ const CDN='https://cdn.shopify.com/s/files/1/0838/7077/7582/files/';
 const COL='https://cdn.shopify.com/s/files/1/0838/7077/7582/collections/';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P=[
+ ['4-in-1 Accessories Gift Box: Power Bank, Earbuds, Adapter & Power Strip','Xessories','gift',18999,'xessories-accessories-box-1.jpg'],
  ['WiWU Soundbasha TD-15 ANC Headphones','WiWU','ear',5999,'03_wiwu_td15.jpg'],
  ['Momax Q.Mag Power 15 10000mAh Magnetic Power Bank','Momax','bank',8999,'09_momax_qmag.jpg'],
  ['WiWU Elite 10000mAh Magnetic Power Bank','WiWU','bank',7499,'04_wiwu_elite_pb.jpg'],
@@ -381,7 +382,7 @@ const P=[
  ['30W Mini USB-C PD Fast Charger','Anker','wall',5500,'1772703064_1633_Buy-Anker_Zolo_30W_Mini_Charger-in_Pakis.jpg'],
  ['KEAI 20W USB-C to Lightning Braided Cable','KEAI','cable',1199,'7.png']
 ];
-const PH={'03_wiwu_td15.jpg':'wiwu-soundbasha-td-15-anc-headphones-hybrid-noise-cancelling-60h-playtime-game-mode','04_wiwu_elite_pb.jpg':'wiwu-elite-10000mah-magnetic-power-bank-15w-wireless-20w-pd-watch-charger','05_toocki_ax01.jpg':'toocki-ax01-15w-desktop-wireless-charger-fast-charging-pad-for-iphone-android','06_lenovo_tws.jpg':'lenovo-true-wireless-bluetooth-earbuds-compact-charging-case','07_toocki_cy01.jpg':'toocki-cy01-tws-earbuds-bluetooth-5-3-hi-fi-sound-25h-battery','09_momax_qmag.jpg':'momax-q-mag-power-15-10000mah-magnetic-power-bank-15w-wireless-with-fold-stand','11_yinpage_real1pro.jpg':'yinpage-real-1-pro-tws-earbuds-anc-noise-cancelling-with-app-control','12_baseus_45w.jpg':'baseus-45w-dual-usb-c-fast-charger-with-built-in-retractable-cable','13_toocki_xx03.jpg':'toocki-xx03-anc-wireless-earbuds-bluetooth-5-4-13mm-drivers-ipx4','14_philips_pb.jpg':'philips-10000mah-power-bank-22-5w-fast-charging-with-built-in-cable','15_wiwu_w01.jpg':'wiwu-w01-tws-earbuds-4-mic-enc-40h-battery-bluetooth-6-0','18_apple_watch_cable.jpg':'magnetic-charging-cable-for-apple-watch-usb-a'};
+const PH={'xessories-accessories-box-1.jpg':'4-in-1-gadget-gift-box-power-bank-wireless-earbuds-type-c-adapter-power-strip','03_wiwu_td15.jpg':'wiwu-soundbasha-td-15-anc-headphones-hybrid-noise-cancelling-60h-playtime-game-mode','04_wiwu_elite_pb.jpg':'wiwu-elite-10000mah-magnetic-power-bank-15w-wireless-20w-pd-watch-charger','05_toocki_ax01.jpg':'toocki-ax01-15w-desktop-wireless-charger-fast-charging-pad-for-iphone-android','06_lenovo_tws.jpg':'lenovo-true-wireless-bluetooth-earbuds-compact-charging-case','07_toocki_cy01.jpg':'toocki-cy01-tws-earbuds-bluetooth-5-3-hi-fi-sound-25h-battery','09_momax_qmag.jpg':'momax-q-mag-power-15-10000mah-magnetic-power-bank-15w-wireless-with-fold-stand','11_yinpage_real1pro.jpg':'yinpage-real-1-pro-tws-earbuds-anc-noise-cancelling-with-app-control','12_baseus_45w.jpg':'baseus-45w-dual-usb-c-fast-charger-with-built-in-retractable-cable','13_toocki_xx03.jpg':'toocki-xx03-anc-wireless-earbuds-bluetooth-5-4-13mm-drivers-ipx4','14_philips_pb.jpg':'philips-10000mah-power-bank-22-5w-fast-charging-with-built-in-cable','15_wiwu_w01.jpg':'wiwu-w01-tws-earbuds-4-mic-enc-40h-battery-bluetooth-6-0','18_apple_watch_cable.jpg':'magnetic-charging-cable-for-apple-watch-usb-a'};
 const LINK=(img,t)=>PH[img]?`${STORE}/products/${PH[img]}`:`${STORE}/search?q=${encodeURIComponent(t)}`;
 const SRC=(img,w)=>`${CDN}${img}?width=${w}`;
 const rs=n=>'Rs '+n.toLocaleString('en-PK');
@@ -401,7 +402,7 @@ $('bento').innerHTML=BR.map(([n,h,f],i)=>`<a class="rv" href="${STORE}/collectio
 $('dbrands').innerHTML=BR.map(([n,h,f])=>`<a href="${STORE}/collections/${h}"><div class="bi"><img loading="lazy" decoding="async" src="${bsrc(f,600)}" alt="${esc(n)} accessories"></div><b>${esc(n)}</b></a>`).join('');
 
 // products + filter chips
-const KN={all:'All',bank:'Power banks',buds:'Earbuds',ear:'Headphones',wall:'Chargers',cable:'Cables',car:'Car',pad:'Wireless'};
+const KN={all:'All',gift:'Gift sets',bank:'Power banks',buds:'Earbuds',ear:'Headphones',wall:'Chargers',cable:'Cables',car:'Car',pad:'Wireless'};
 const KS=['all',...new Set(P.map(p=>p[2]))];
 let cur='all';
 const draw=()=>{const list=P.filter(p=>cur=='all'||p[2]==cur).slice(0,8);$('grid').innerHTML=list.map(([t,b,k,pr,img])=>`<a class="pc" href="${LINK(img,t)}"><div class="ph"><img loading="lazy" decoding="async" src="${SRC(img,500)}" srcset="${SRC(img,320)} 320w, ${SRC(img,500)} 500w" sizes="(max-width:700px) 46vw, 24vw" alt="${esc(t)}"><em>${esc(b)}</em></div><h3>${esc(t)}</h3><p><span>${esc(KN[k]||'')}</span><b>${rs(pr)}</b></p></a>`).join('')};
